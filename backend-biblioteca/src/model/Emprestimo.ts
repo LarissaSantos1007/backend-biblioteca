@@ -10,17 +10,15 @@ class Emprestimo {
     private idLivro: number;
     private dataEmprestimo: number;
     private dataDevolucao: number;
-    
+
 
     // Construtor
     constructor(
-        _id: number,
         _idAluno: number,
         _idLivro: number,
         _dataEmprestimo: number,
         _dataDevolucao: number
     ) {
-        this.id = _id;
         this.idAluno = _idAluno;
         this.idLivro = _idLivro;
         this.dataEmprestimo = _dataEmprestimo;
@@ -28,14 +26,6 @@ class Emprestimo {
     }
 
     // Métodos Get e Set
-
-    public getid(): number {
-        return this.id
-    }
-
-    public setid (_id: number): void {
-        this.id = _id
-    }
     public getIdAluno(): number {
         return this.idAluno;
     }
@@ -45,10 +35,10 @@ class Emprestimo {
     }
 
     public getidLivro(): number {
-    return this.idLivro;
+        return this.idLivro;
     }
     public setidLivro(_idLivro: number): void {
-    this.idLivro = _idLivro;
+        this.idLivro = _idLivro;
     }
 
     public getdataEmprestimo(): number {
@@ -62,22 +52,22 @@ class Emprestimo {
         return this.dataDevolucao;
     }
     public setdataDevolucao(_dataDevolucao: number): void {
-    this.dataDevolucao = _dataDevolucao;
+        this.dataDevolucao = _dataDevolucao;
     }
 
     // fazer método para listar TODOS os livros
-     /**
-     * Retorna os clientes cadastrados no banco de dados
-     * @returns Lista com clientes cadastrados
-     * @returns valor nulo em caso de erro na consulta
-     */
+    /**
+    * Retorna os clientes cadastrados no banco de dados
+    * @returns Lista com clientes cadastrados
+    * @returns valor nulo em caso de erro na consulta
+    */
     static async listarEmprestimo(): Promise<Array<Emprestimo> | null> {
         try {
             // Cria uma lista vazia que irá armazenar os objetos do tipo Cliente
             let listaDeEmprestimos: Array<Emprestimo> = [];
 
             // Define a consulta SQL que irá buscar todos os registros da tabela 'clientes'
-            const querySelectEmprestimo= `SELECT * FROM emprestimos;`;
+            const querySelectEmprestimo = `SELECT * FROM emprestimos;`;
 
             // Executa a consulta no banco de dados e aguarda a resposta
             const respostaBD = await database.query(querySelectEmprestimo);
@@ -90,11 +80,9 @@ class Emprestimo {
                     emprestimoBD.id_aluno,
                     emprestimoBD.id_livro,
                     emprestimoBD.data_emprestimo,
-                    emprestimoBD.data_devolucao
+
                 );
 
-                // Define o ID do emprestimo usando o valor retornado do banco
-                novoEmprestimo.setid(emprestimoBD.id);
 
                 // Adiciona o novo emprestimo à lista
                 listaDeEmprestimos.push(novoEmprestimo);

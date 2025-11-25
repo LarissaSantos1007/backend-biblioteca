@@ -4,7 +4,7 @@ import { DatabaseModel } from "./model/DatabaseModel.js";
 const port: number = 3333; // define a porta que o servidor vai executar
 
 new DatabaseModel().testeConexao().then((resbd) => {
-    if(resbd) {
+    if (resbd) {
         server.listen(port, () => {
             console.log(`Servidor rodando em http://localhost:${port}`);
         })

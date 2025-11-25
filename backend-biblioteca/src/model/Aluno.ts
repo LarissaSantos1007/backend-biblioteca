@@ -14,7 +14,7 @@ class Aluno {
 
     // Construtor
     constructor(
-        _nome : string,
+        _nome: string,
         _matricula: number,
         _curso: string,
         _data_nascimento: number,
@@ -55,7 +55,7 @@ class Aluno {
         return this.curso;
     }
     public setCurso(_curso: string): void {
-        this.curso= _curso;
+        this.curso = _curso;
     }
 
     public getdataNascimento(): number {
@@ -75,11 +75,11 @@ class Aluno {
     }
 
     // fazer método para listar TODOS os livros
-     /**
-     * Retorna os clientes cadastrados no banco de dados
-     * @returns Lista com clientes cadastrados
-     * @returns valor nulo em caso de erro na consulta
-     */
+    /**
+    * Retorna os clientes cadastrados no banco de dados
+    * @returns Lista com clientes cadastrados
+    * @returns valor nulo em caso de erro na consulta
+    */
     static async listarAlunos(): Promise<Array<Aluno> | null> {
         try {
             // Cria uma lista vazia que irá armazenar os objetos do tipo Cliente
@@ -167,4 +167,4 @@ class Aluno {
         }
     }
 }
-export { Aluno};
+export { Aluno };

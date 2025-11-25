@@ -1,5 +1,5 @@
 export interface EmprestimoDTO {
-    id?: number,
+    idEmprestimo?: number,
     idAluno: number,
     idLivro: number,
     dataEmprestimo: number,

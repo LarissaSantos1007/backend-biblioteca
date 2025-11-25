@@ -75,11 +75,11 @@ class Livro {
     }
 
     // fazer método para listar TODOS os livros
-     /**
-     * Retorna os clientes cadastrados no banco de dados
-     * @returns Lista com clientes cadastrados
-     * @returns valor nulo em caso de erro na consulta
-     */
+    /**
+    * Retorna os clientes cadastrados no banco de dados
+    * @returns Lista com clientes cadastrados
+    * @returns valor nulo em caso de erro na consulta
+    */
     static async listarLivros(): Promise<Array<Livro> | null> {
         try {
             // Cria uma lista vazia que irá armazenar os objetos do tipo Cliente

@@ -12,13 +12,15 @@ router.get("/api", (req: Request, res: Response) => {
 });
 
 // Rotas de livros
-router.get("/livros", LivroController.todos);
-router.post("/livros", LivroController.novo);
+router.get("/livros", LivroController.todos); // Lista todos os livros
+router.post("/livros", LivroController.novo); // Cadastra um novo livro
 
-router.get("/Alunos", AlunoController.todos);
-router.post("/Aluno", AlunoController.novo)
+// Rotas de alunos
+router.get("/alunos", AlunoController.todos); // Lista todos os alunos
+router.post("/alunos", AlunoController.novo); // Cadastra um novo aluno
 
-router.get("/Emprestimo", EmprestimoController.todos);
-router.post("/Emprestimo", EmprestimoController.novo)
+// Rotas de empréstimos
+router.get("/emprestimos", EmprestimoController.todos); // Lista todos os empréstimos
+router.post("/emprestimos", EmprestimoController.novo); // Cadastra um novo empréstimo
 
 export { router };
